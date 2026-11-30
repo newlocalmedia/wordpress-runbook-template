@@ -14,7 +14,7 @@ Implement the runbook model upgrade in small, reviewable PRs while preserving th
 
 ## Implementation Note
 
-The original Codex branches were created before Round 2 editorial corrections (19 findings) were applied to main. Rather than rebasing, the structural improvements were cherry-picked onto the corrected main to avoid regression risk. See `REVISION-LOG.md` in the [ai-assisted-docs](https://github.com/dknauss/ai-assisted-docs) repo for the full list of corrections.
+The original Codex branches were created before Round 2 editorial corrections (19 findings) were applied to main. Rather than rebasing, the structural improvements were cherry-picked onto the corrected main to avoid regression risk. See `REVISION-LOG.md` in the [ai-assisted-docs](https://github.com/newlocalmedia/ai-assisted-docs) repo for the full list of corrections.
 
 ## PR Breakdown
 

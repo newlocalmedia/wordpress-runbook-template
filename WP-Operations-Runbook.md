@@ -605,7 +605,7 @@ Block at the web server level (preferred). See Section 5.4 for details.
 
 **Restrict REST API Access (Optional):**
 
-See Section 5.4 for REST API management and the [WordPress Security Hardening Guide §7.5](https://github.com/dknauss/wp-security-hardening-guide) for comprehensive REST API security guidance.
+See Section 5.4 for REST API management and the [WordPress Security Hardening Guide §7.5](https://github.com/newlocalmedia/wp-security-hardening-guide) for comprehensive REST API security guidance.
 
 ### 5.3 HTTP Security Headers
 
@@ -648,11 +648,11 @@ sudo systemctl reload nginx
 curl -I https://[CUSTOMIZE: example.com] | grep -i "X-\|Strict\|Content-Security"
 ```
 
-> **NOTE:** See [WordPress Security Benchmark](https://github.com/dknauss/wp-security-benchmark) §1.2 for the complete audit procedure, rationale for each header, and Level 2 guidance on removing `unsafe-inline` from CSP.
+> **NOTE:** See [WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark) §1.2 for the complete audit procedure, rationale for each header, and Level 2 guidance on removing `unsafe-inline` from CSP.
 
 ### 5.4 REST API and XML-RPC Management
 
-> **NOTE:** For comprehensive REST API security guidance (authentication methods, permission callbacks, CORS, data validation), see the [WordPress Security Hardening Guide §7.5](https://github.com/dknauss/wp-security-hardening-guide). For prescriptive benchmarks on rate limiting, unauthenticated access, XML-RPC disablement, and user enumeration prevention, see [WordPress Security Benchmark §1.5, §4.4, §5.4, and §5.6](https://github.com/dknauss/wp-security-benchmark).
+> **NOTE:** For comprehensive REST API security guidance (authentication methods, permission callbacks, CORS, data validation), see the [WordPress Security Hardening Guide §7.5](https://github.com/newlocalmedia/wp-security-hardening-guide). For prescriptive benchmarks on rate limiting, unauthenticated access, XML-RPC disablement, and user enumeration prevention, see [WordPress Security Benchmark §1.5, §4.4, §5.4, and §5.6](https://github.com/newlocalmedia/wp-security-benchmark).
 
 **Disable XML-RPC (recommended):**
 
@@ -768,7 +768,7 @@ awk '/wp-json/ {print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn
 
 **Objective:** Require 2FA for all privileged accounts and maintain a documented break-glass recovery path.
 
-See [WordPress Security Benchmark](https://github.com/dknauss/wp-security-benchmark) §5.1 for the compliance audit checklist and configuration rationale.
+See [WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark) §5.1 for the compliance audit checklist and configuration rationale.
 
 **Choose and Standardize One 2FA Plugin:**
 
@@ -881,7 +881,7 @@ wp plugin activate two-factor
 **Purpose:**
 Require action-gated reauthentication before sensitive or destructive operations even when the operator is already logged in. Managed platforms may call this *step-up authentication*; for example, WordPress VIP uses that term for higher-risk Dashboard actions.
 
-See [WordPress Security Benchmark](https://github.com/dknauss/wp-security-benchmark) §5.5 and [WordPress Security Hardening Guide](https://github.com/dknauss/wp-security-hardening-guide) §8.2 for the corresponding policy rationale.
+See [WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark) §5.5 and [WordPress Security Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide) §8.2 for the corresponding policy rationale.
 
 **Prerequisites:**
 
@@ -1007,7 +1007,7 @@ Lifecycle metadata for critical maintenance procedures is tracked in Appendix E.
 **Purpose:**
 Apply WordPress core updates with a validated backup and post-update checks, minimizing downtime and regression risk.
 
-See [WordPress Security Benchmark](https://github.com/dknauss/wp-security-benchmark) §4.5 for the configuration audit and rationale behind automatic core update settings.
+See [WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark) §4.5 for the configuration audit and rationale behind automatic core update settings.
 
 **Prerequisites:**
 - Database backup created
@@ -1093,7 +1093,7 @@ Then verify Dashboard login and critical user flows in browser.
 **Purpose:**
 Apply plugin and theme updates with controlled blast radius, rapid detection of regressions, and a clear rollback path.
 
-The [WordPress Security Benchmark](https://github.com/dknauss/wp-security-benchmark) §8.3 defines the patching SLA: security updates within 72 hours, critical patches within 24 hours or virtual-patched immediately.
+The [WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark) §8.3 defines the patching SLA: security updates within 72 hours, critical patches within 24 hours or virtual-patched immediately.
 
 **Prerequisites:**
 - All updates tested on staging
@@ -1405,7 +1405,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://[CUSTOMIZE: example.com]/wp-cro
 - WP-CLI cron command fails repeatedly.
 - `wp-cron.php` cannot be reliably restricted at the web server layer.
 
-> **NOTE:** Do not use `curl` to hit `wp-cron.php` over HTTP as the system cron replacement. The `wp-cron.php` endpoint should be blocked to prevent resource exhaustion attacks. Use WP-CLI directly instead. See [WordPress Security Benchmark §4.7](https://github.com/dknauss/wp-security-benchmark) for the full rationale.
+> **NOTE:** Do not use `curl` to hit `wp-cron.php` over HTTP as the system cron replacement. The `wp-cron.php` endpoint should be blocked to prevent resource exhaustion attacks. Use WP-CLI directly instead. See [WordPress Security Benchmark §4.7](https://github.com/newlocalmedia/wp-security-benchmark) for the full rationale.
 
 ### 6.7 Transactional Email Management
 
@@ -2406,7 +2406,7 @@ Confirm Dashboard login and at least one critical business workflow (e.g., [CUST
 
 > **CRITICAL:** If breach is suspected, act immediately. Data loss and reputation damage increase with every minute of delay.
 
-This procedure implements the NIST SP 800-61r3 incident handling lifecycle described in the [WordPress Security Hardening Guide](https://github.com/dknauss/wp-security-hardening-guide) §12.3.
+This procedure implements the NIST SP 800-61r3 incident handling lifecycle described in the [WordPress Security Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide) §12.3.
 
 **Alert Meaning:**
 Evidence suggests active compromise or unauthorized access (malicious files, account misuse, redirect behavior, or scanner-confirmed malware).
@@ -2539,7 +2539,7 @@ Then confirm:
 - site behavior is normal for at least one monitoring window;
 - incident report is completed in [Section 10.6](#post-incident-review).
 
-After all validation checks pass, initiate a full post-incident review per [Section 10.6](#post-incident-review), including affected-user notification and a security audit schedule. For affected-user communications, follow the editorial standards in the [WordPress Security Style Guide](https://github.com/dknauss/wp-security-style-guide) §7 for vulnerability severity language and disclosure practices.
+After all validation checks pass, initiate a full post-incident review per [Section 10.6](#post-incident-review), including affected-user notification and a security audit schedule. For affected-user communications, follow the editorial standards in the [WordPress Security Style Guide](https://github.com/newlocalmedia/wp-security-style-guide) §7 for vulnerability severity language and disclosure practices.
 
 ### 10.4 Incident Roles and Escalation Path {#incident-roles-and-escalation-path}
 
@@ -2625,7 +2625,7 @@ Users experience slow page loads, failed submissions, and reduced admin producti
    wp db query "SELECT option_name, LENGTH(option_value) AS size FROM $(wp db prefix)options WHERE autoload IN ('yes','on','auto-on','auto') ORDER BY size DESC LIMIT 10;"
    ```
 
-If WP-Cron is a recurring bottleneck, see the [WordPress Security Hardening Guide](https://github.com/dknauss/wp-security-hardening-guide) §7.2 for guidance on replacing it with a system cron job, and [Section 6.6](#wordpress-cron-wp-cron-management) for the operational procedure.
+If WP-Cron is a recurring bottleneck, see the [WordPress Security Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide) §7.2 for guidance on replacing it with a system cron job, and [Section 6.6](#wordpress-cron-wp-cron-management) for the operational procedure.
 
 **Immediate Mitigation:**
 
@@ -3546,9 +3546,9 @@ ESCALATION PATH:
 ## Related Documents
 
 **Companion Security Documents:**
--   **[WordPress Security Benchmark](https://github.com/dknauss/wp-security-benchmark)** — Prescriptive configuration controls (Level 1/Level 2) for the full WordPress stack: web server, PHP, database, core, authentication, file system, logging, supply chain, AI, server access, and Multisite. This runbook's hardening procedures implement many of the Benchmark's recommendations.
--   **[WordPress Security Architecture and Hardening Guide](https://github.com/dknauss/wp-security-hardening-guide)** — Enterprise-focused security architecture covering threat landscape, OWASP Top 10 mapping, server hardening, REST API security, authentication, supply chain, incident response, and AI security.
--   **[WordPress Security Style Guide](https://github.com/dknauss/wp-security-style-guide)** — Principles, terminology, and formatting conventions for writing about WordPress security.
+-   **[WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark)** — Prescriptive configuration controls (Level 1/Level 2) for the full WordPress stack: web server, PHP, database, core, authentication, file system, logging, supply chain, AI, server access, and Multisite. This runbook's hardening procedures implement many of the Benchmark's recommendations.
+-   **[WordPress Security Architecture and Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide)** — Enterprise-focused security architecture covering threat landscape, OWASP Top 10 mapping, server hardening, REST API security, authentication, supply chain, incident response, and AI security.
+-   **[WordPress Security Style Guide](https://github.com/newlocalmedia/wp-security-style-guide)** — Principles, terminology, and formatting conventions for writing about WordPress security.
 -   **[WordPress Security White Paper](https://wordpress.org/about/security/)** — The official upstream document describing WordPress core security architecture, maintained at WordPress.org.
 -   **[WordPress Advanced Administration: Security](https://developer.wordpress.org/advanced-administration/security/)** — The official WordPress documentation for security hardening, brute-force protection, HTTPS, backups, monitoring, and multi-factor authentication.
 
