@@ -1,5 +1,5 @@
 # WordPress Operations Runbook Template
-[![License](https://img.shields.io/github/license/dknauss/wordpress-runbook-template)](LICENSE) [![CI](https://github.com/dknauss/wordpress-runbook-template/actions/workflows/generate-docs.yml/badge.svg)](https://github.com/dknauss/wordpress-runbook-template/actions/workflows/generate-docs.yml) [![Security Policy](https://img.shields.io/badge/security-policy-4c1)](SECURITY.md) [![AI Authorship](https://img.shields.io/badge/AI%20authorship-disclosed-8a63d2.svg)](docs/ai-authorship.md)
+[![License](https://img.shields.io/github/license/dknauss/wordpress-runbook-template)](LICENSE) [![CI](https://github.com/newlocalmedia/wordpress-runbook-template/actions/workflows/generate-docs.yml/badge.svg)](https://github.com/newlocalmedia/wordpress-runbook-template/actions/workflows/generate-docs.yml) [![Security Policy](https://img.shields.io/badge/security-policy-4c1)](SECURITY.md) [![AI Authorship](https://img.shields.io/badge/AI%20authorship-disclosed-8a63d2.svg)](docs/ai-authorship.md)
 
 
 A comprehensive operations runbook template for WordPress sites running on standard LEMP (Nginx) or LAMP (Apache) stacks. This template provides the structure and procedures for creating a site-specific runbook tailored to your environment — fill in your configuration details, remove sections that don't apply, rename/replace [TEMPLATE/CUSTOMIZE] references, and you have a complete operational reference for your team. 
@@ -12,7 +12,7 @@ This is a template and model for creating an **operational reference** — it an
 
 Every procedure includes numbered steps, expected outcomes, rollback instructions, and copy-pasteable code. The target reader is a sysadmin or engineer responding to an incident, deploying an update, or setting up a new environment and needing exact commands and configurations to follow.
 
-This document is **not** an audit checklist (use the [Security Benchmark](https://github.com/dknauss/wp-security-benchmark) for that), **not** an architectural guide (use the [Hardening Guide](https://github.com/dknauss/wp-security-hardening-guide)), and **not** a writing reference (use the [Style Guide](https://github.com/dknauss/wp-security-style-guide)).
+This document is **not** an audit checklist (use the [Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark) for that), **not** an architectural guide (use the [Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide)), and **not** a writing reference (use the [Style Guide](https://github.com/newlocalmedia/wp-security-style-guide)).
 
 ## Audience
 
@@ -61,7 +61,7 @@ An **Emergency Quick-Reference Card** at the front provides at-a-glance triage s
 
 4. **Assign ownership and schedule reviews.** Designate a runbook owner responsible for keeping the document current. Update the Change Log (Appendix C) whenever the environment changes, and schedule quarterly reviews to ensure the runbook reflects the actual state of the site.
 
-If your team will adapt the runbook into customer-facing incident updates, internal guidance, or other WordPress communications, take [Learn WordPress — Writing in the WordPress voice](https://learn.wordpress.org/course/writing-in-the-wordpress-voice/) and use the [WordPress Security Style Guide](https://github.com/dknauss/wp-security-style-guide) for terminology and tone.
+If your team will adapt the runbook into customer-facing incident updates, internal guidance, or other WordPress communications, take [Learn WordPress — Writing in the WordPress voice](https://learn.wordpress.org/course/writing-in-the-wordpress-voice/) and use the [WordPress Security Style Guide](https://github.com/newlocalmedia/wp-security-style-guide) for terminology and tone.
 
 ## Design Principles
 
@@ -89,9 +89,9 @@ This runbook is one of four complementary documents covering WordPress security 
 
 | Document | Purpose |
 |---|---|
-| **[WordPress Security Benchmark](https://github.com/dknauss/wp-security-benchmark)** | Audit checklist — "what to verify." Prescriptive, auditable hardening controls for compliance verification. |
-| **[WordPress Security Hardening Guide](https://github.com/dknauss/wp-security-hardening-guide)** | Advisory — "what to implement." Enterprise-focused security architecture and threat mitigation. |
-| **[WordPress Security Style Guide](https://github.com/dknauss/wp-security-style-guide)** | Editorial — "how to write about it." Terminology, voice, and formatting conventions for security communication. |
+| **[WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark)** | Audit checklist — "what to verify." Prescriptive, auditable hardening controls for compliance verification. |
+| **[WordPress Security Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide)** | Advisory — "what to implement." Enterprise-focused security architecture and threat mitigation. |
+| **[WordPress Security Style Guide](https://github.com/newlocalmedia/wp-security-style-guide)** | Editorial — "how to write about it." Terminology, voice, and formatting conventions for security communication. |
 
 ## Contributors
 
@@ -102,7 +102,7 @@ This runbook is one of four complementary documents covering WordPress security 
 
 ## AI-Assisted Editorial Process
 
-This document and the three related documents in this series are revised with the assistance of frontier LLMs. Multiple models independently review all four documents for factual errors, outdated guidance, and cross-document misalignments, using WordPress technical documentation as primary authority for product facts and the Learn WordPress course [Writing in the WordPress voice](https://learn.wordpress.org/course/writing-in-the-wordpress-voice/) as primary authority for WordPress-specific voice and accessibility guidance. A human editor reviews, approves, or rejects every recommended change before it is applied. For the full methodology, see **[AI-Assisted Documentation Processes](https://github.com/dknauss/ai-assisted-docs)**. The machine-readable editorial agent skills and cross-document consistency rules are in the [skills directory](https://github.com/dknauss/ai-assisted-docs/tree/main/wp-docs-skills).
+This document and the three related documents in this series are revised with the assistance of frontier LLMs. Multiple models independently review all four documents for factual errors, outdated guidance, and cross-document misalignments, using WordPress technical documentation as primary authority for product facts and the Learn WordPress course [Writing in the WordPress voice](https://learn.wordpress.org/course/writing-in-the-wordpress-voice/) as primary authority for WordPress-specific voice and accessibility guidance. A human editor reviews, approves, or rejects every recommended change before it is applied. For the full methodology, see **[AI-Assisted Documentation Processes](https://github.com/newlocalmedia/ai-assisted-docs)**. The machine-readable editorial agent skills and cross-document consistency rules are in the [skills directory](https://github.com/newlocalmedia/ai-assisted-docs/tree/main/wp-docs-skills).
 
 ## Project Health
 
