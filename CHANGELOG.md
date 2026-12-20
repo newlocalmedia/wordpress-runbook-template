@@ -5,6 +5,7 @@ All notable changes to the WordPress Operations Runbook template.
 ## Unreleased
 
 ### Changed
+- Regenerated the PDF, DOCX, and EPUB files with the WordPress 7.2 changes (Generate Docs run 50656590200).
 - Updated the WordPress, PHP, MySQL, and MariaDB version placeholders and the CSP comment for WordPress 7.2. Recorded in `ai-assisted-docs/reviews/wordpress-7.2-delta-review-2026-12-18.md`.
 
 ### Fixed
