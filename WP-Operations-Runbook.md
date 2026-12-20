@@ -123,13 +123,13 @@ Use the following controls to keep this runbook operationally reliable:
 |----------|-------|
 | **Domain** | [CUSTOMIZE: example.com] |
 | **Site Name** | [CUSTOMIZE: My WordPress Site] |
-| **WordPress Version** | [CUSTOMIZE: current stable release, e.g. WordPress 7.1] |
-| **PHP Version** | [CUSTOMIZE: 8.3+ recommended; test 8.4 in staging first] |
+| **WordPress Version** | [CUSTOMIZE: current stable release, e.g. WordPress 7.2] |
+| **PHP Version** | [CUSTOMIZE: 8.3+ recommended; test newer PHP versions in staging first] |
 | **Server OS** | [CUSTOMIZE: Ubuntu 22.04 LTS] |
 | **Hosting Type** | [CUSTOMIZE: Self-hosted/Managed/VPS] |
 | **Server Hostname** | [CUSTOMIZE: wp-prod-01.example.com] |
 | **IP Address** | [CUSTOMIZE: 192.168.1.100] |
-| **Database Engine** | [CUSTOMIZE: MySQL 8.0 / MariaDB 10.6] |
+| **Database Engine** | [CUSTOMIZE: MySQL 8.4 / MariaDB 10.11] |
 
 ### 2.2 Credentials and Secrets
 
@@ -198,7 +198,7 @@ The WordPress site runs on a LEMP (Linux, Nginx, MySQL, PHP) stack:
 |---------|---------|------|---------|
 | **Nginx** | [CUSTOMIZE: 1.24+] | 80, 443 | `www-data` |
 | **PHP-FPM** | [CUSTOMIZE: 8.3+] | 9000 (socket) | [CUSTOMIZE: `www-data`] |
-| **MySQL** | [CUSTOMIZE: 8.0+] | 3306 (local) | `mysql` |
+| **MySQL** | [CUSTOMIZE: 8.4+] | 3306 (local) | `mysql` |
 | **Redis** | [CUSTOMIZE: 7.0+] | 6379 | `redis` |
 
 | Service | Config Path | Log Path |
@@ -627,7 +627,8 @@ add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
 # Content Security Policy (CSP) - restrict content sources
 # WARNING: unsafe-eval weakens CSP significantly. Remove where possible.
 # See Benchmark 1.2 for hardened CSP guidance.
-# WordPress 7.1+: client-side media processing in the editor needs
+# WordPress 7.1+: client-side media processing in the editor (7.2+: also the
+# Media Library and Add New Media File screens) needs
 # worker-src 'self' blob:; without it, image processing falls back to the server.
 add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' cdn.example.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;" always;
 

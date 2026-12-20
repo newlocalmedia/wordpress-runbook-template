@@ -4,6 +4,9 @@ All notable changes to the WordPress Operations Runbook template.
 
 ## Unreleased
 
+### Changed
+- Updated the WordPress, PHP, MySQL, and MariaDB version placeholders and the CSP comment for WordPress 7.2. Recorded in `ai-assisted-docs/reviews/wordpress-7.2-delta-review-2026-12-18.md`.
+
 ### Fixed
 - Corrected findings from the 2026-10-07 documentation review and verification round. Recorded in `ai-assisted-docs/reviews/rounds/2026-10-07/`.
 - §5.4: replaced the REST users-route example, which raised a fatal error on PHP 8 and replaced per-operation authorization on write handlers, with a tested snippet that requires authentication for reads and preserves core's permission checks.
