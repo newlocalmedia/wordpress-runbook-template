@@ -3208,7 +3208,7 @@ Lifecycle metadata for disaster recovery procedures is tracked in Appendix E.
 Proper file permissions are critical for security. WordPress files should not be world-writable.
 
 | Path | Type | Owner | Group | Mode | Purpose |
-|------------------------------|-------|----------------|----------------|--------------|----------------------|
+|----------------------------|------|-------------------|-----------------|--------------|----------------------|
 | `/home/wordpress/public_html/` | dir | [CUSTOMIZE: wp_user] | www-data | 755 | Web root - readable by web server, owned by site user |
 | `/home/wordpress/public_html/*.php` | file | [CUSTOMIZE: wp_user] | www-data | 644 | PHP files - not world-writable |
 | `/home/wordpress/public_html/wp-config.php` | file | [CUSTOMIZE: wp_user] | www-data | 440 (640 temporary) | Config - readable by the PHP-FPM pool user, writable by no one in steady state |
