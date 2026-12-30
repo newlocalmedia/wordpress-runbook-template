@@ -1,5 +1,8 @@
--- Let long inline code in PDFs break after a slash or an underscore.
+-- Let long inline code, paths, and placeholders in PDFs break after a slash,
+-- an underscore, or a hyphen between two letters or digits, and never inside
+-- an option such as --role.
 -- Headings are left alone because their text is reused in PDF bookmarks.
+-- Metadata is left alone because the title page and PDF properties reuse it.
 
 local function skip_heading(el)
   return el, false
@@ -10,9 +13,33 @@ local function breakable_code(el)
   local tex = pandoc.write(doc, 'latex'):gsub('%s+$', '')
   tex = tex:gsub('/', '/\\allowbreak{}')
   tex = tex:gsub('\\_', '\\_\\allowbreak{}')
+  tex = tex:gsub('(%w)%-(%w)', '%1-\\allowbreak{}%2')
   return pandoc.RawInline('latex', tex)
 end
 
-return {
-  { traverse = 'topdown', Header = skip_heading, Code = breakable_code },
-}
+-- Long plain text such as [CUSTOMIZE: /etc/letsencrypt/live/...].
+local function breakable_text(el)
+  if #el.text < 24 or not el.text:find('/', 1, true) then
+    return nil
+  end
+  local out = pandoc.List()
+  for part, slash in el.text:gmatch('([^/]*)(/?)') do
+    if part .. slash ~= '' then
+      out:insert(pandoc.Str(part .. slash))
+      if slash ~= '' then
+        out:insert(pandoc.RawInline('latex', '\\allowbreak{}'))
+      end
+    end
+  end
+  return out, false
+end
+
+function Pandoc(doc)
+  doc.blocks = doc.blocks:walk({
+    traverse = 'topdown',
+    Header = skip_heading,
+    Code = breakable_code,
+    Str = breakable_text,
+  })
+  return doc
+end

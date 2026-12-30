@@ -4,6 +4,9 @@ variables:
   mainfont: "Noto Serif"
   sansfont: "Noto Sans"
   monofont: "Noto Sans Mono"
+  # Never add or break at hyphens in code: a split "--role" is a broken command.
+  monofontoptions:
+    - "HyphenChar=None"
   fontsize: "11pt"
 
   # Page layout
