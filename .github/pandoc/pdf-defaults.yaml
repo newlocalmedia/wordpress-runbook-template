@@ -19,6 +19,7 @@ variables:
 
   # TOC on its own page
   toc-own-page: true
+  toc-title: "Table of Contents"
 
   # Running heads — keep a short title in page headers so the customizable
   # subtitle does not wrap into the body text area.
