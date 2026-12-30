@@ -9,6 +9,8 @@ All notable changes to the WordPress Operations Runbook template.
 - Updated the WordPress, PHP, MySQL, and MariaDB version placeholders and the CSP comment for WordPress 7.2. Recorded in `ai-assisted-docs/reviews/wordpress-7.2-delta-review-2026-12-18.md`.
 
 ### Fixed
+- §11.2: a restore goes into a new, empty database instead of any existing one, and a breach restore stays closed until the §10.3 account and credential checks are done.
+- §10.3: added Multisite steps, checks for triggers, events, routines, and `auto_prepend_file`, and evidence capture that stops on failure. Hosting, DNS, SSH, and deployment access is secured during containment.
 - §10.3: evidence is captured before any WP-CLI command that loads WordPress, and copied off the server. Accounts are read from the database, because a planted must-use plugin, drop-in, or `wp-config.php` can hide an administrator from `wp user list` and from the reset loops this section used before. Tested on WordPress 7.2 with WP-CLI 3.0.1.
 - §10.3: added a choice between restoring, rebuilding, and cleaning in place; replacement of keys and salts; removal of application passwords; and rotation of credentials outside WordPress. Corrected the NIST SP 800-61r3 reference.
 - Corrected findings from the 2026-10-07 documentation review and verification round. Recorded in `ai-assisted-docs/reviews/rounds/2026-10-07/`.

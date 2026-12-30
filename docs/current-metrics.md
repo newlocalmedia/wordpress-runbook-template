@@ -8,15 +8,15 @@ Last verified: 2026-12-30
 
 | Fact | Value | Verification command | Last changed |
 |---|---:|---|---|
-| Document lines | 3,678 | `wc -l WP-Operations-Runbook.md` | 2026-12-30 |
+| Document lines | 3,741 | `wc -l WP-Operations-Runbook.md` | 2026-12-30 |
 | Major sections | 11 | `grep -cE '^## Section' WP-Operations-Runbook.md` | v3.0 |
 | Appendices | 5 | `grep -cE '^## Appendix' WP-Operations-Runbook.md` | v3.0 |
 | WP-CLI commands (total) | 145 | `grep -cE '^\s*wp ' WP-Operations-Runbook.md` | 2026-12-30 |
-| Destructive WP-CLI commands | 43 | `grep -cE '^\s*wp (search-replace|db import|db reset|db query|post delete|comment delete|user delete|plugin delete|plugin deactivate|option update|option delete|rewrite flush|transient delete|cache flush|eval|eval-file)' WP-Operations-Runbook.md` | 2026-12-30 |
+| Destructive WP-CLI commands | 44 | `grep -cE '^\s*wp (search-replace|db import|db reset|db query|post delete|comment delete|user delete|plugin delete|plugin deactivate|option update|option delete|rewrite flush|transient delete|cache flush|eval|eval-file)' WP-Operations-Runbook.md` | 2026-12-30 |
 | Commented-out WP-CLI commands | 16 | `grep -cE '^\s*# wp ' WP-Operations-Runbook.md` | 2026-10-07 |
 | Inline WARNING comments (`# WARNING:`) | 35 | `grep -c '# WARNING:' WP-Operations-Runbook.md` | 2026-12-30 |
-| Blockquote WARNING callouts | 23 | `grep -c '> \*\*WARNING:\*\*' WP-Operations-Runbook.md` | 2026-12-30 |
-| `[CUSTOMIZE: ...]` placeholders | 225 | `grep -c '\[CUSTOMIZE:' WP-Operations-Runbook.md` | 2026-12-30 |
+| Blockquote WARNING callouts | 24 | `grep -c '> \*\*WARNING:\*\*' WP-Operations-Runbook.md` | 2026-12-30 |
+| `[CUSTOMIZE: ...]` placeholders | 232 | `grep -c '\[CUSTOMIZE:' WP-Operations-Runbook.md` | 2026-12-30 |
 | Plugin-dependent annotations | 8 | `grep -c '# Plugin-dependent' WP-Operations-Runbook.md` | 2026-10-07 |
 | Code fences (total) | 180 | `grep -c '^\`\`\`' WP-Operations-Runbook.md` | 2026-10-07 |
 | Opening fences (with language tag) | 85 | `grep -cE '^\`\`\`[a-z]' WP-Operations-Runbook.md` | 2026-10-07 |
@@ -29,7 +29,7 @@ These derived metrics help evaluate whether the document maintains adequate safe
 
 | Ratio | Current | Target | Notes |
 |---|---|---|---|
-| Inline warnings / destructive commands | 35 / 43 (81%) | 100% of high-risk commands | Not all destructive commands need inline warnings (e.g., `wp cache flush` in a "Clear Caches" step is low-risk). Focus on commands that destroy unrecoverable data. |
+| Inline warnings / destructive commands | 35 / 44 (80%) | 100% of high-risk commands | Not all destructive commands need inline warnings (e.g., `wp cache flush` in a "Clear Caches" step is low-risk). Focus on commands that destroy unrecoverable data. |
 | Opening fences / closing fences | 85 / 95 | Equal or explainable | Difference of 10 is expected: some code blocks open with bare ``` (no language tag). A mismatch that can't be explained indicates a corrupted fence. |
 
 ## Verification Procedure
