@@ -5,12 +5,13 @@ All notable changes to the WordPress Operations Runbook template.
 ## Unreleased
 
 ### Changed
+- Regenerated the PDF, DOCX, and EPUB files with the breach response changes and the PDF fixes below (Generate Docs run 52795991737).
 - Regenerated the PDF, DOCX, and EPUB files with the WordPress 7.2 changes (Generate Docs run 50656590200).
 - Updated the WordPress, PHP, MySQL, and MariaDB version placeholders and the CSP comment for WordPress 7.2. Recorded in `ai-assisted-docs/reviews/wordpress-7.2-delta-review-2026-12-18.md`.
 
 ### Fixed
 - PDF: long code lines, addresses, and table entries wrap instead of running off the page. The PDF is now built from the Markdown source instead of the Word file.
-- PDF: commands no longer gain hyphens or split inside an option, and check marks and arrows print instead of empty boxes.
+- PDF: options such as `--role` no longer split between their hyphens, narrow table columns no longer overlap, and check marks and arrows print instead of empty boxes.
 - §4.2: part of the staging deployment code block no longer prints as headings and body text. Lists that followed a label directly now print as lists.
 - §11.2: a restore goes into a new, empty database instead of any existing one, and a breach restore stays closed until the §10.3 account and credential checks are done.
 - §10.3: added Multisite steps, checks for triggers, events, routines, and `auto_prepend_file`, and evidence capture that stops on failure. Hosting, DNS, SSH, and deployment access is secured during containment.
