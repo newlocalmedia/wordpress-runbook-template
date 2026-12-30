@@ -986,7 +986,7 @@ Lifecycle metadata for critical maintenance procedures is tracked in Appendix E.
 ### 6.1 Maintenance Calendar
 
 | Task | Frequency | Duration | Owner | Window |
-|------|-----------|----------|-------|--------|
+|------------------------|------------|-----------|------------|-------------|
 | **Monitor error logs** | Daily | 5 min | Sysadmin | Any time |
 | **Check plugin/theme updates** | Daily | 10 min | Sysadmin | 8 AM |
 | **Review uptime/performance** | Daily | 5 min | Sysadmin | 9 AM |
@@ -2295,7 +2295,7 @@ Lifecycle metadata for incident response procedures is tracked in Appendix E.
 ### 10.1 Severity Classification
 
 | Severity | Impact | Response Time | Example | Relevant Playbook |
-|----------|--------|----------------|---------|-------------------|
+|------------|------------------------|--------------|--------------------------|--------------|
 | **Critical (P1)** | Site completely down or major data loss | 15 minutes | Database corruption, ransomware, all users locked out | [§10.2](#site-down-500-error-triage), [§10.3](#security-breach-response) |
 | **High (P2)** | Core functionality broken, partial outage | 30 minutes | Plugin causing 500 errors, login broken, media not loading | [§10.2](#site-down-500-error-triage), [§10.5](#performance-degradation) |
 | **Medium (P3)** | Non-critical feature broken or degraded | 4 hours | Search not working, theme display issues | [§10.5](#performance-degradation) |
@@ -2661,7 +2661,7 @@ After all validation checks pass, initiate a full post-incident review per [Sect
 **Incident Role Cards:**
 
 | Role | Primary Responsibilities | Handoff / Escalation Trigger |
-|------|--------------------------|------------------------------|
+|----------------------|----------------------------------|----------------------------------|
 | **Incident Commander** | Declares severity, sets priorities, owns timeline, and approves incident closure. | Escalate to management when SLA or customer impact thresholds are exceeded. |
 | **Technical Lead** | Runs diagnosis and mitigation steps, assigns technical tasks, confirms service recovery. | Escalate when root cause is unknown after initial triage window. |
 | **Communications Lead** | Sends internal/customer updates, keeps status page and stakeholders informed. | Escalate when legal/compliance review is required for messaging. |
@@ -3208,7 +3208,7 @@ Lifecycle metadata for disaster recovery procedures is tracked in Appendix E.
 Proper file permissions are critical for security. WordPress files should not be world-writable.
 
 | Path | Type | Owner | Group | Mode | Purpose |
-|------|------|-------|-------|------|---------|
+|------------------------------|-------|----------------|----------------|--------------|----------------------|
 | `/home/wordpress/public_html/` | dir | [CUSTOMIZE: wp_user] | www-data | 755 | Web root - readable by web server, owned by site user |
 | `/home/wordpress/public_html/*.php` | file | [CUSTOMIZE: wp_user] | www-data | 644 | PHP files - not world-writable |
 | `/home/wordpress/public_html/wp-config.php` | file | [CUSTOMIZE: wp_user] | www-data | 440 (640 temporary) | Config - readable by the PHP-FPM pool user, writable by no one in steady state |
@@ -3615,7 +3615,7 @@ Use `DISALLOW_FILE_EDIT` as baseline, and use `DISALLOW_FILE_MODS` only when dep
 Use this matrix to track operational ownership and freshness for critical procedures.
 
 | Procedure | Owner | Last Tested | Review Cadence | Last Drill Date |
-|-----------|-------|-------------|----------------|-----------------|
+|----------------------|------------------|------------------|--------------|------------------|
 | **6.2 WordPress Core Updates** | [CUSTOMIZE: Role/Name] | [CUSTOMIZE: YYYY-MM-DD] | Monthly | N/A |
 | **6.3 Plugin and Theme Updates** | [CUSTOMIZE: Role/Name] | [CUSTOMIZE: YYYY-MM-DD] | Weekly | N/A |
 | **6.6 WordPress Cron Management** | [CUSTOMIZE: Role/Name] | [CUSTOMIZE: YYYY-MM-DD] | Monthly | N/A |

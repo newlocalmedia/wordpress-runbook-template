@@ -11,6 +11,8 @@ end
 local function breakable_code(el)
   local doc = pandoc.Pandoc({ pandoc.Plain({ el }) })
   local tex = pandoc.write(doc, 'latex'):gsub('%s+$', '')
+  -- Pandoc writes -- as -\/-, which is not a slash to break after.
+  tex = tex:gsub('\\/', '{}')
   tex = tex:gsub('/', '/\\allowbreak{}')
   tex = tex:gsub('\\_', '\\_\\allowbreak{}')
   tex = tex:gsub('(%w)%-(%w)', '%1-\\allowbreak{}%2')
