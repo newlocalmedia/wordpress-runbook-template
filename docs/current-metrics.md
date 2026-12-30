@@ -8,7 +8,7 @@ Last verified: 2026-12-30
 
 | Fact | Value | Verification command | Last changed |
 |---|---:|---|---|
-| Document lines | 3,741 | `wc -l WP-Operations-Runbook.md` | 2026-12-30 |
+| Document lines | 3,763 | `wc -l WP-Operations-Runbook.md` | 2026-12-30 |
 | Major sections | 11 | `grep -cE '^## Section' WP-Operations-Runbook.md` | v3.0 |
 | Appendices | 5 | `grep -cE '^## Appendix' WP-Operations-Runbook.md` | v3.0 |
 | WP-CLI commands (total) | 145 | `grep -cE '^\s*wp ' WP-Operations-Runbook.md` | 2026-12-30 |

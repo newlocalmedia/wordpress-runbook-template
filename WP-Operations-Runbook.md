@@ -136,7 +136,7 @@ Use the following controls to keep this runbook operationally reliable:
 > **WARNING:** Never commit credentials to version control. Store all secrets in a secure vault (1Password, Vault, etc.).
 
 | Credential Type | Storage Location | Rotation Schedule | Owner |
-|-----------------|------------------|-------------------|-------|
+|-----------------|------------------|-------------------|-------------|
 | **Database credentials** | [CUSTOMIZE: Secure vault] | Every 90 days | [CUSTOMIZE] |
 | **SFTP/SSH keys** | [CUSTOMIZE: Secure vault] | Every 180 days | [CUSTOMIZE] |
 | **Application passwords (if used)** | [CUSTOMIZE: Secure vault + owner inventory] | Review quarterly; revoke on incident | [CUSTOMIZE] |
@@ -332,6 +332,7 @@ wordpress-repo/
 **Time Estimate:** 15-45 minutes depending on scope
 
 **Prerequisites:**
+
 - All code reviewed and tested
 - Database backups current
 - Staging environment synchronized
@@ -358,13 +359,13 @@ wordpress-repo/
    # Install/update dependencies
    composer install --no-dev
 
-  # Do not introduce live plugin/theme version drift during deployment.
-  # Patch plugins/themes through the dedicated update workflow instead.
+   # Do not introduce live plugin/theme version drift during deployment.
+   # Patch plugins/themes through the dedicated update workflow instead.
   
-  # Run database migrations if needed
-  # WARNING: This applies pending schema/data changes to the staging database. Confirm the migration file targets staging before running it.
-  wp db query < migrations/pending-migration.sql
-  ```
+   # Run database migrations if needed
+   # WARNING: This applies pending schema/data changes to the staging database. Confirm the migration file targets staging before running it.
+   wp db query < migrations/pending-migration.sql
+   ```
 
 3. **Test on Staging**
    - Verify site loads: `curl -I https://[CUSTOMIZE: staging.example.com]`
@@ -985,7 +986,7 @@ Lifecycle metadata for critical maintenance procedures is tracked in Appendix E.
 ### 6.1 Maintenance Calendar
 
 | Task | Frequency | Duration | Owner | Window |
-|------|-----------|----------|-------|--------|
+|------------------------|------------|-----------|------------|-------------|
 | **Monitor error logs** | Daily | 5 min | Sysadmin | Any time |
 | **Check plugin/theme updates** | Daily | 10 min | Sysadmin | 8 AM |
 | **Review uptime/performance** | Daily | 5 min | Sysadmin | 9 AM |
@@ -1011,6 +1012,7 @@ Apply WordPress core updates with a validated backup and post-update checks, min
 See [WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark) §4.5 for the configuration audit and rationale behind automatic core update settings.
 
 **Prerequisites:**
+
 - Database backup created
 - No deploys in progress
 - Monitor available for next 30 minutes
@@ -1097,6 +1099,7 @@ Apply plugin and theme updates with controlled blast radius, rapid detection of 
 The [WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark) §8.3 defines the patching SLA: security updates within 72 hours, critical patches within 24 hours or virtual-patched immediately.
 
 **Prerequisites:**
+
 - All updates tested on staging
 - Database backed up
 - Monitor available during and after
@@ -1251,6 +1254,7 @@ wp transient delete --expired
 > **NOTE:** Replace `8.3` below with your target PHP version (for example, `8.4` after staging validation) and keep package names, FPM service, pool path, and socket references consistent.
 
 **Prerequisites:**
+
 - All plugins compatible with new PHP version (check WordPress.org)
 - All themes compatible
 - Staging environment updated first
@@ -1845,6 +1849,7 @@ Use [Section 8.3](#rollback-procedure) if post-deploy verification fails. Rollba
 Migrate WordPress database safely between environments while preserving integrity and minimizing outage risk.
 
 **Prerequisites:**
+
 - Database backup created and verified
 - Change window scheduled
 - Rollback plan documented
@@ -2280,6 +2285,7 @@ wp search-replace "old" "new" "$(wp db prefix)posts"
 Lifecycle metadata for incident response procedures is tracked in Appendix E.
 
 **Prerequisites for all incident procedures below:**
+
 - SSH access to the production host with `sudo` privileges
 - WP-CLI 2.5+ installed and accessible in `$PATH` (verify: `wp cli version`)
 - Access to monitoring dashboards and log aggregation
@@ -2289,7 +2295,7 @@ Lifecycle metadata for incident response procedures is tracked in Appendix E.
 ### 10.1 Severity Classification
 
 | Severity | Impact | Response Time | Example | Relevant Playbook |
-|----------|--------|----------------|---------|-------------------|
+|------------|------------------------|--------------|--------------------------|--------------|
 | **Critical (P1)** | Site completely down or major data loss | 15 minutes | Database corruption, ransomware, all users locked out | [§10.2](#site-down-500-error-triage), [§10.3](#security-breach-response) |
 | **High (P2)** | Core functionality broken, partial outage | 30 minutes | Plugin causing 500 errors, login broken, media not loading | [§10.2](#site-down-500-error-triage), [§10.5](#performance-degradation) |
 | **Medium (P3)** | Non-critical feature broken or degraded | 4 hours | Search not working, theme display issues | [§10.5](#performance-degradation) |
@@ -2536,7 +2542,7 @@ Escalation: [Your contact details]
    Read the warnings. Unexpected files in the site root are listed, but the result is still "Success," and it says nothing about `wp-content`, `wp-config.php`, or the database. Read `wp-config.php` and every must-use plugin and drop-in (`db.php`, `object-cache.php`, `advanced-cache.php`) in full. On Multisite, a `$super_admins` list in `wp-config.php` overrides the database. Modification times can be forged, so an old date does not clear a file.
 4. **Perform security scans**
    ```bash
-  # Wordfence scans must be initiated through the Dashboard at Wordfence > Scan
+   # Wordfence scans must be initiated through the Dashboard at Wordfence > Scan
    # For CLI-based malware scanning, use dedicated tools:
    clamscan -r [CUSTOMIZE: /home/wordpress/public_html]/
    sudo aide --config /etc/aide/aide.conf --check > /tmp/aide-report.txt
@@ -2655,7 +2661,7 @@ After all validation checks pass, initiate a full post-incident review per [Sect
 **Incident Role Cards:**
 
 | Role | Primary Responsibilities | Handoff / Escalation Trigger |
-|------|--------------------------|------------------------------|
+|----------------------|----------------------------------|----------------------------------|
 | **Incident Commander** | Declares severity, sets priorities, owns timeline, and approves incident closure. | Escalate to management when SLA or customer impact thresholds are exceeded. |
 | **Technical Lead** | Runs diagnosis and mitigation steps, assigns technical tasks, confirms service recovery. | Escalate when root cause is unknown after initial triage window. |
 | **Communications Lead** | Sends internal/customer updates, keeps status page and stakeholders informed. | Escalate when legal/compliance review is required for messaging. |
@@ -2848,12 +2854,14 @@ Lifecycle metadata for disaster recovery procedures is tracked in Appendix E.
 **Time Estimate:** 1-1.5 hours
 
 **When to Use:**
+
 - Complete server failure or data corruption
 - Ransomware or major security breach
 - Accidental data deletion
 - Need to roll back to specific point in time
 
 **Prerequisites:**
+
 - Backup verified and accessible
 - New server ready (or current server isolated for recovery)
 - Database backup in hand
@@ -3019,6 +3027,7 @@ Lifecycle metadata for disaster recovery procedures is tracked in Appendix E.
 **Time Estimate:** 20-30 minutes
 
 **When to Use:**
+
 - Data corruption in database only
 - Accidental database edits/deletions
 - Database gone, but files are fine
@@ -3104,6 +3113,7 @@ Lifecycle metadata for disaster recovery procedures is tracked in Appendix E.
 **Scenario:** Moving WordPress to a new server (new data center, cloud provider, hardware upgrade, etc.)
 
 **Prerequisites:**
+
 - New server with LEMP stack installed and configured
 - DNS access for domain
 - SSH access to both servers
@@ -3198,7 +3208,7 @@ Lifecycle metadata for disaster recovery procedures is tracked in Appendix E.
 Proper file permissions are critical for security. WordPress files should not be world-writable.
 
 | Path | Type | Owner | Group | Mode | Purpose |
-|------|------|-------|-------|------|---------|
+|----------------------------|------|-------------------|-----------------|--------------|----------------------|
 | `/home/wordpress/public_html/` | dir | [CUSTOMIZE: wp_user] | www-data | 755 | Web root - readable by web server, owned by site user |
 | `/home/wordpress/public_html/*.php` | file | [CUSTOMIZE: wp_user] | www-data | 644 | PHP files - not world-writable |
 | `/home/wordpress/public_html/wp-config.php` | file | [CUSTOMIZE: wp_user] | www-data | 440 (640 temporary) | Config - readable by the PHP-FPM pool user, writable by no one in steady state |
@@ -3530,6 +3540,7 @@ This section documents all updates to this runbook and corresponding infrastruct
 #### Version 2.0 - February 2026
 
 **Major Updates:**
+
 - Added comprehensive security hardening section (Section 5)
 - Expanded incident response procedures (Section 10)
 - Added disaster recovery procedures with RTO/RPO targets (Section 11)
@@ -3538,17 +3549,20 @@ This section documents all updates to this runbook and corresponding infrastruct
 - Detailed wp-config.php guidance (Appendix B)
 
 **Breaking Changes:**
+
 - Set `DISALLOW_FILE_EDIT = true` as baseline; `DISALLOW_FILE_MODS` moved to optional hardened profile
 - Changed default post revision limit to 5 (from unlimited)
 - Updated PHP minimum version requirement to 8.3+
 
 **Infrastructure Changes:**
+
 - Upgraded to MySQL 8.0 / MariaDB 10.6
 - Added Redis caching layer
 - Implemented file integrity monitoring (AIDE)
 - Updated Nginx to 1.24+
 
 **Testing:**
+
 - [CUSTOMIZE: Date] - Full disaster recovery test successful
 - [CUSTOMIZE: Date] - Security audit completed
 - [CUSTOMIZE: Date] - Performance testing done
@@ -3556,12 +3570,14 @@ This section documents all updates to this runbook and corresponding infrastruct
 #### Version 1.5 - August 2025
 
 **Updates:**
+
 - Added database migration procedures (Section 8.2)
 - Expanded backup strategy and verification
 - Added WP-CLI command reference throughout
 - Updated SSL/TLS configuration for modern standards
 
 **Infrastructure:**
+
 - SSL certificate renewal automated with Certbot
 - Added database backup redundancy (S3 + NAS)
 - Upgraded PHP to 8.0
@@ -3569,6 +3585,7 @@ This section documents all updates to this runbook and corresponding infrastruct
 #### Version 1.0 - February 2025
 
 **Initial Release:**
+
 - Basic WordPress operations procedures
 - Deployment workflow
 - Backup and restore basics
@@ -3598,7 +3615,7 @@ Use `DISALLOW_FILE_EDIT` as baseline, and use `DISALLOW_FILE_MODS` only when dep
 Use this matrix to track operational ownership and freshness for critical procedures.
 
 | Procedure | Owner | Last Tested | Review Cadence | Last Drill Date |
-|-----------|-------|-------------|----------------|-----------------|
+|----------------------|------------------|------------------|--------------|------------------|
 | **6.2 WordPress Core Updates** | [CUSTOMIZE: Role/Name] | [CUSTOMIZE: YYYY-MM-DD] | Monthly | N/A |
 | **6.3 Plugin and Theme Updates** | [CUSTOMIZE: Role/Name] | [CUSTOMIZE: YYYY-MM-DD] | Weekly | N/A |
 | **6.6 WordPress Cron Management** | [CUSTOMIZE: Role/Name] | [CUSTOMIZE: YYYY-MM-DD] | Monthly | N/A |
@@ -3658,6 +3675,7 @@ ESCALATION PATH:
 ## Related Documents
 
 **Companion Security Documents:**
+
 -   **[WordPress Security Benchmark](https://github.com/newlocalmedia/wp-security-benchmark)** — Prescriptive configuration controls (Level 1/Level 2) for the full WordPress stack: web server, PHP, database, core, authentication, file system, logging, supply chain, AI, server access, and Multisite. This runbook's hardening procedures implement many of the Benchmark's recommendations.
 -   **[WordPress Security Architecture and Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide)** — Enterprise-focused security architecture covering threat landscape, OWASP Top 10 mapping, server hardening, REST API security, authentication, supply chain, incident response, and AI security.
 -   **[WordPress Security Style Guide](https://github.com/newlocalmedia/wp-security-style-guide)** — Principles, terminology, and formatting conventions for writing about WordPress security.
@@ -3665,6 +3683,7 @@ ESCALATION PATH:
 -   **[WordPress Advanced Administration: Security](https://developer.wordpress.org/advanced-administration/security/)** — The official WordPress documentation for security hardening, brute-force protection, HTTPS, backups, monitoring, and multi-factor authentication.
 
 **External References:**
+
 - [WordPress Official Documentation](https://wordpress.org/support/)
 - [WordPress Security Handbook](https://developer.wordpress.org/plugins/security/)
 - [WP-CLI Command Reference](https://developer.wordpress.org/cli/commands/)
@@ -3673,6 +3692,7 @@ ESCALATION PATH:
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/)
 
 **Internal References:**
+
 - Network Infrastructure Documentation: [CUSTOMIZE: Link]
 - Security Policies: [CUSTOMIZE: Link]
 - Incident Management Process: [CUSTOMIZE: Link]
@@ -3711,14 +3731,15 @@ ESCALATION PATH:
 ## Document Metadata
 
 **Document Title:** WordPress Operations Runbook for [CUSTOMIZE: Domain/Instance/Environment/Audience]  
-**Version:** [CUSTOMIZE: Version Number] 
-**Status:** [CUSTOMIZE: Draft/Active/Deprecated/Retired] 
-**Last Updated:** [CUSTOMIZE: Date] 
-**Next Review Date:** [CUSTOMIZE: Date] 
+**Version:** [CUSTOMIZE: Version Number]  
+**Status:** [CUSTOMIZE: Draft/Active/Deprecated/Retired]  
+**Last Updated:** [CUSTOMIZE: Date]  
+**Next Review Date:** [CUSTOMIZE: Date]  
 **Document Owner:** [CUSTOMIZE: Operations Team]  
 **Approval:** [CUSTOMIZE: Manager Name and Date]  
 
 **Change Request Process:**
+
 1. Submit your change request to [CUSTOMIZE: owner email].
 2. Include: section, change description, justification, testing done
 3. The document will be updated, and the version will be incremented.
@@ -3727,6 +3748,7 @@ ESCALATION PATH:
 
 **Feedback and Improvements:**
 To suggest improvements to this runbook, please contact [CUSTOMIZE: owner email] with:
+
 - Identified section or procedure to improve
 - What was unclear or missing
 - Suggested improvements

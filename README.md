@@ -31,7 +31,7 @@ The runbook template is provided in four formats:
 | `WP-Operations-Runbook.epub` | EPUB | eBook readers |
 | `WP-Operations-Runbook.pdf` | PDF | Printing, read-only distribution, archival |
 
-Build pipeline: `WP-Operations-Runbook.md` -> `WP-Operations-Runbook.docx` -> `WP-Operations-Runbook.pdf` and `WP-Operations-Runbook.epub`.
+Build pipeline: `WP-Operations-Runbook.md` -> `WP-Operations-Runbook.docx` and `WP-Operations-Runbook.pdf`, then `WP-Operations-Runbook.docx` -> `WP-Operations-Runbook.epub`.
 
 All three documents contain identical content organized into 11 sections plus appendices:
 
