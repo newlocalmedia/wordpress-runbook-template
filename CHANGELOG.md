@@ -4,10 +4,15 @@ All notable changes to the WordPress Operations Runbook template.
 
 ## Unreleased
 
+## 3.2.0 — 2026-12-30
+
 ### Changed
-- Regenerated the PDF, DOCX, and EPUB files with the breach response changes and the PDF fixes below (Generate Docs run 52795991737).
-- Regenerated the PDF, DOCX, and EPUB files with the WordPress 7.2 changes (Generate Docs run 50656590200).
+- Rebuilt the PDF, DOCX, and EPUB files from the current Markdown. Repository links point to the newlocalmedia organization, and the PDF visual baselines were refreshed for the first time since March 2026.
 - Updated the WordPress, PHP, MySQL, and MariaDB version placeholders and the CSP comment for WordPress 7.2. Recorded in `ai-assisted-docs/reviews/wordpress-7.2-delta-review-2026-12-18.md`.
+- §3.2: split the service reference table into two narrower tables so it fits the PDF page.
+- `CONTRIBUTING.md` describes the current manual build and release flow instead of an automatic publish on merge.
+- `CLAUDE.md` uses portable command names.
+- Updated `docs/current-metrics.md` for the above.
 
 ### Fixed
 - PDF: long code lines, addresses, and table entries wrap instead of running off the page. The PDF is now built from the Markdown source instead of the Word file.
@@ -32,14 +37,6 @@ All notable changes to the WordPress Operations Runbook template.
 - §5.6: AIDE commands corrected for Debian and Ubuntu (`--config` is required; the initial database move failed on a fresh install).
 - §9.1 offload settings keys verified against the plugin source; PHP upgrade step names the pool settings to carry over.
 - CSP example notes the `worker-src` requirement of WordPress 7.1 client-side media processing.
-
-### Changed
-- Regenerated the PDF, DOCX, and EPUB files after the move to the newlocalmedia organization, so their repository links point to newlocalmedia (Generate Docs run 47882259993).
-- Regenerated the PDF, DOCX, and EPUB files from the corrected Markdown and refreshed the PDF visual baselines, which had not been updated since March 2026.
-- §3.2: split the service reference table into two narrower tables so it fits the PDF page. Generated artifacts have not been rebuilt.
-- `CONTRIBUTING.md` describes the current manual build and release flow instead of an automatic publish on merge.
-- `CLAUDE.md` uses portable command names.
-- Updated `docs/current-metrics.md` for the above.
 
 ## 3.1.1 — 2026-06-17
 
