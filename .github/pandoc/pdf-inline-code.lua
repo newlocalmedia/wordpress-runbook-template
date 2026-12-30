@@ -1,5 +1,5 @@
 -- Let long inline code, paths, and placeholders in PDFs break after a slash,
--- an underscore, or a hyphen between two letters or digits, and never inside
+-- an underscore, a pipe, or a hyphen between two letters or digits, and never inside
 -- an option such as --role.
 -- Headings are left alone because their text is reused in PDF bookmarks.
 -- Metadata is left alone because the title page and PDF properties reuse it.
@@ -14,6 +14,7 @@ local function breakable_code(el)
   tex = tex:gsub('/', '/\\allowbreak{}')
   tex = tex:gsub('\\_', '\\_\\allowbreak{}')
   tex = tex:gsub('(%w)%-(%w)', '%1-\\allowbreak{}%2')
+  tex = tex:gsub('\\textbar{}', '|'):gsub('|', '|\\allowbreak{}')
   return pandoc.RawInline('latex', tex)
 end
 

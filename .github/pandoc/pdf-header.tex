@@ -13,3 +13,9 @@
 \@for\TokName:=NormalTok,StringTok,VerbatimStringTok,CommentTok,OtherTok,AttributeTok,VariableTok,FunctionTok\do{%
   \expandafter\MakeTokBreakable\expandafter{\TokName}}
 \makeatother
+% The text font has no arrow and the code font has no check mark.
+\usepackage{pifont}
+\usepackage{newunicodechar}
+\DeclareRobustCommand{\CodeFontArrow}{{\ttfamily\symbol{"2192}}}
+\newunicodechar{→}{\CodeFontArrow}
+\newunicodechar{✓}{\ding{51}}

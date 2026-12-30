@@ -9,6 +9,9 @@ All notable changes to the WordPress Operations Runbook template.
 - Updated the WordPress, PHP, MySQL, and MariaDB version placeholders and the CSP comment for WordPress 7.2. Recorded in `ai-assisted-docs/reviews/wordpress-7.2-delta-review-2026-12-18.md`.
 
 ### Fixed
+- PDF: long code lines, addresses, and table entries wrap instead of running off the page. The PDF is now built from the Markdown source instead of the Word file.
+- PDF: commands no longer gain hyphens or split inside an option, and check marks and arrows print instead of empty boxes.
+- §4.2: part of the staging deployment code block no longer prints as headings and body text. Lists that followed a label directly now print as lists.
 - §11.2: a restore goes into a new, empty database instead of any existing one, and a breach restore stays closed until the §10.3 account and credential checks are done.
 - §10.3: added Multisite steps, checks for triggers, events, routines, and `auto_prepend_file`, and evidence capture that stops on failure. Hosting, DNS, SSH, and deployment access is secured during containment.
 - §10.3: evidence is captured before any WP-CLI command that loads WordPress, and copied off the server. Accounts are read from the database, because a planted must-use plugin, drop-in, or `wp-config.php` can hide an administrator from `wp user list` and from the reset loops this section used before. Tested on WordPress 7.2 with WP-CLI 3.0.1.
