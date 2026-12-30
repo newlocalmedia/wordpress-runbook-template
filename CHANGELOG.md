@@ -9,6 +9,8 @@ All notable changes to the WordPress Operations Runbook template.
 - Updated the WordPress, PHP, MySQL, and MariaDB version placeholders and the CSP comment for WordPress 7.2. Recorded in `ai-assisted-docs/reviews/wordpress-7.2-delta-review-2026-12-18.md`.
 
 ### Fixed
+- §10.3: evidence is captured before any WP-CLI command that loads WordPress, and copied off the server. Accounts are read from the database, because a planted must-use plugin, drop-in, or `wp-config.php` can hide an administrator from `wp user list` and from the reset loops this section used before. Tested on WordPress 7.2 with WP-CLI 3.0.1.
+- §10.3: added a choice between restoring, rebuilding, and cleaning in place; replacement of keys and salts; removal of application passwords; and rotation of credentials outside WordPress. Corrected the NIST SP 800-61r3 reference.
 - Corrected findings from the 2026-10-07 documentation review and verification round. Recorded in `ai-assisted-docs/reviews/rounds/2026-10-07/`.
 - §5.4: replaced the REST users-route example, which raised a fatal error on PHP 8 and replaced per-operation authorization on write handlers, with a tested snippet that requires authentication for reads and preserves core's permission checks.
 - §11.2: full restore now keeps MySQL running, verifies configuration before the import, restores the separate uploads archive, and sets a `wp-config.php` mode the PHP-FPM pool user can read.

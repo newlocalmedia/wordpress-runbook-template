@@ -2407,7 +2407,9 @@ Confirm Dashboard login and at least one critical business workflow (e.g., [CUST
 
 > **CRITICAL:** If breach is suspected, act immediately. Data loss and reputation damage increase with every minute of delay.
 
-This procedure implements the NIST SP 800-61r3 incident handling lifecycle described in the [WordPress Security Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide) §12.3.
+This procedure covers the containment, eradication, and recovery phases described in the [WordPress Security Hardening Guide](https://github.com/newlocalmedia/wp-security-hardening-guide) §12.3. In [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) they fall under the Respond and Recover Functions.
+
+> **WARNING:** Most WP-CLI commands load WordPress, so on a compromised site they run the attacker's code and can return the attacker's answers. `--skip-plugins` and `--skip-themes` do not skip must-use plugins, drop-ins, or `wp-config.php`. A planted `wp-cli.yml` runs code before any command started in that directory, including `wp core verify-checksums`, and so does a planted `~/.wp-cli/config.yml` from any directory. Until the site is rebuilt or restored, use the database client and file tools below, and run WP-CLI only where a step says so.
 
 **Alert Meaning:**
 Evidence suggests active compromise or unauthorized access (malicious files, account misuse, redirect behavior, or scanner-confirmed malware).
@@ -2443,24 +2445,58 @@ Escalation: [Your contact details]
    If a CDN or WAF fronts the site, apply the same block there and confirm the origin does not answer direct-IP requests. Where data is leaving the server, also restrict outbound traffic at the host or network firewall. Keep the block in place until the incident owner releases it.
 
    > **WARNING:** `wp maintenance-mode activate` is not containment. WordPress ignores the `.maintenance` file ten minutes after it is written, and maintenance mode does not stop malicious PHP that is requested directly or outbound connections. Use it only as a short visitor-facing notice alongside the block above.
-2. **Determine scope of compromise**
+2. **Capture evidence before cleanup, without running WordPress**
    ```bash
-   wp user list --format=table
-   wp user list --role=administrator --format=table
-   find [CUSTOMIZE: /home/wordpress] -name "*.php" -type f -mtime -7 -ls
-   find [CUSTOMIZE: /home/wordpress] -name "shell.php" -o -name "admin.php" -o -name "tmp*.php"
-   # Check for unauthorized SSH keys (common persistence mechanism)
-   cat ~/.ssh/authorized_keys
-   find /home -name authorized_keys -exec ls -la {} \;
-   ```
-3. **Capture forensic artifacts before cleanup**
-   ```bash
-   mkdir -p /root/forensics
+   # Run from outside the site directory. mysqldump reads the database without loading WordPress.
+   umask 077
+   mkdir -p /root/forensics && cd /root/forensics
+   STAMP=$(date -u +%Y%m%dT%H%M%SZ)
    # For large sites, consider excluding wp-content/uploads or using incremental backup tooling
-   tar -czf /root/forensics/breach-evidence-$(date +%Y%m%d-%H%M%S).tar.gz \
-     [CUSTOMIZE: /home/wordpress/public_html]
-   wp db export /root/forensics/breach-evidence-db-$(date +%Y%m%d-%H%M%S).sql
+   tar -czf "files-$STAMP.tar.gz" [CUSTOMIZE: /home/wordpress/public_html]
+   tar -czf "logs-$STAMP.tar.gz" /var/log/nginx /var/log/php* /var/log/auth.log*
+   mysqldump --single-transaction --no-tablespaces -u [CUSTOMIZE: db_user] -p \
+     [CUSTOMIZE: wordpress_db] > "database-$STAMP.sql"
+   sha256sum ./*"$STAMP"* > "manifest-$STAMP.sha256"
+
+   # Copy the evidence off the affected server, then verify it there with sha256sum -c
+   scp ./*"$STAMP"* [CUSTOMIZE: evidence-user@evidence-host:/incident-id/]
    ```
+
+   Ask the host to take a snapshot and to preserve its own access and audit logs before they rotate. Treat every copy as sensitive and unsafe to run.
+3. **Determine scope of compromise from the database and the file system**
+   ```bash
+   # Every account with its stored role and capabilities. Do not filter on "administrator":
+   # any role or single account can be given administrator-level capabilities.
+   mysql -u [CUSTOMIZE: db_user] -p [CUSTOMIZE: wordpress_db] -e "
+     SELECT u.ID, u.user_login, u.user_email, u.user_registered, m.meta_key, m.meta_value
+     FROM [CUSTOMIZE: wp_]users u
+     LEFT JOIN [CUSTOMIZE: wp_]usermeta m ON m.user_id = u.ID AND m.meta_key LIKE '%capabilities'
+     ORDER BY u.user_registered DESC;
+     SELECT option_value FROM [CUSTOMIZE: wp_]options WHERE option_name = '[CUSTOMIZE: wp_]user_roles';
+     SELECT user_id FROM [CUSTOMIZE: wp_]usermeta WHERE meta_key = '_application_passwords';
+     SHOW TRIGGERS;"
+
+   # Code that loads on every request, or on every WP-CLI command
+   cd /
+   SITE=[CUSTOMIZE: /home/wordpress/public_html]
+   ls -la "$SITE" "$SITE/wp-content" "$SITE/wp-content/mu-plugins"
+   find "$SITE" -name 'wp-cli*.yml' -o -name '.user.ini' -o -name '.htaccess'
+   ls -la [CUSTOMIZE: /home/site-user]/.wp-cli   # config.yml here loads with every WP-CLI command
+   find "$SITE/wp-content/uploads" -name '*.php' -type f -ls
+   find "$SITE" -name '*.php' -type f -mtime -7 -ls
+
+   # Compares core files with WordPress.org and does not load WordPress. Run it only after
+   # checking the WP-CLI configuration files above. Read the warnings: unexpected files in
+   # the site root are listed, but the result is still "Success".
+   # Success says nothing about wp-content, wp-config.php, or the database.
+   wp core verify-checksums --include-root --path="$SITE"
+
+   # Persistence outside WordPress
+   crontab -l
+   find /home /root -name authorized_keys -exec ls -la {} \;
+   ```
+
+   Read `wp-config.php` and every must-use plugin and drop-in (`db.php`, `object-cache.php`, `advanced-cache.php`) in full. Modification times can be forged, so an old date does not clear a file. On Multisite, also check the `site_admins` row in the `sitemeta` table.
 4. **Perform security scans**
    ```bash
   # Wordfence scans must be initiated through the Dashboard at Wordfence > Scan
@@ -2469,40 +2505,52 @@ Escalation: [Your contact details]
    sudo aide --config /etc/aide/aide.conf --check > /tmp/aide-report.txt
    ```
 
+**Choose a recovery path:**
+
+| Path | Use when | Then |
+|---|---|---|
+| Restore a verified backup | A backup predates the earliest plausible compromise, and its files and database have both been checked | Follow [Section 11.2](#full-site-restore-from-backup) in an isolated environment, then review any newer data before importing it |
+| Rebuild from trusted sources | No backup can be verified, or the scope is uncertain | Install core, plugins, and themes from their publishers or from version control, write a new `wp-config.php`, then import the reviewed database and media |
+| Clean in place | The host and incident owner agree that the scope is fully established | Replace whole directories rather than overwriting them, so that added files do not survive |
+
+Do not return the site to service until the entry point is closed. If it is still unknown, record which plausible paths were closed.
+
 **Immediate Mitigation:**
 
-1. Disable compromised plugins/themes and remove confirmed malicious files after evidence capture.
+Run these steps on the restored or rebuilt copy, after the attacker's code is gone. On the compromised site, a hidden account is missing from `wp user list`, so a loop built on that list skips it.
+
+1. Replace compromised plugins and themes with clean copies, and patch the vulnerable component.
    ```bash
-   # WARNING: Deactivating and deleting a plugin removes it permanently. Capture forensic evidence first.
-   wp plugin deactivate infected-plugin-name
-   wp plugin delete infected-plugin-name
+   # WARNING: This permanently deletes the plugin's files. Confirm the evidence copy has been verified first.
+   wp plugin delete [AFFECTED_PLUGIN_SLUG]
+   wp plugin install [AFFECTED_PLUGIN_SLUG]
+   wp core update
+   wp theme update [AFFECTED_THEME_SLUG]
    ```
-2. Delete rogue accounts and reassign their content.
+2. Confirm that WordPress now reports the same accounts as the database query in the scope step. If the lists differ, stop: code is still hiding accounts.
+   ```bash
+   wp user list --fields=ID,user_login,roles --format=table
+   ```
+3. Delete rogue accounts, reassign their content, and remove capabilities that were added to other accounts or roles.
    ```bash
    # WARNING: This permanently deletes the user account. Content is reassigned, not deleted.
    wp user delete [SUSPICIOUS_USER_ID] --reassign=[ADMIN_ID]
    ```
-3. Reset privileged credentials and terminate active sessions.
+4. Reset privileged credentials and end every session. Include every account with elevated capabilities, not only the Administrator role.
    ```bash
-   wp user list --role=administrator --fields=user_login --format=csv | tail -n +2 | while read user; do
-     NEW_PASS=$(openssl rand -base64 16)
-     wp user update "$user" --user_pass="$NEW_PASS"
-     echo "Reset $user — communicate new password via secure channel"
+   # WARNING: This signs out every user and disconnects every application password in the list.
+   for id in [PRIVILEGED_USER_IDS]; do
+     wp user reset-password "$id" --skip-email
+     wp user application-password delete "$id" --all
    done
+   wp user list --field=ID | xargs -I {} wp user session destroy {} --all
 
-   # Invalidate all existing sessions (built-in WP-CLI command, no plugin required)
-   wp user list --fields=ID --format=csv | tail -n +2 | xargs -I {} wp user session destroy {} --all
+   # Replace the authentication keys and salts, which invalidates existing login cookies
+   wp config shuffle-salts
+   ```
 
-   # Review and revoke application passwords for affected privileged users
-   wp user application-password list [USER_ID] --fields=uuid,name,created,last_used --format=table
-   wp user application-password delete [USER_ID] [UUID]
-   ```
-4. Patch vulnerable components.
-   ```bash
-   wp core update
-   wp plugin update [AFFECTED_PLUGIN_SLUG]
-   wp theme update [AFFECTED_THEME_SLUG]
-   ```
+   Changing a password does not revoke that account's application passwords, and neither does replacing the salts. Send affected users through the password reset form once the site is back.
+5. From a trusted device, rotate the credentials outside WordPress: hosting, DNS, SFTP and SSH, database, deployment, SMTP, and any API key stored in the files or database.
 
 **Escalation:**
 
@@ -2535,7 +2583,7 @@ tail -40 /var/log/php-errors.log
 
 Then confirm:
 
-- no unauthorized admin accounts remain;
+- no unauthorized accounts or added capabilities remain, and WordPress and the database list the same accounts;
 - malware scans return clean results;
 - site behavior is normal for at least one monitoring window;
 - incident report is completed in [Section 10.6](#post-incident-review).
